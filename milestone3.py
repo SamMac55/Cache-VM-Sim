@@ -107,12 +107,12 @@ class Cache:
         pass
         
     def invalidate_blocks(self, physical_page: int, page_size: int):
-        #TODO: caluclate where the page starts by doing phys_page * page_size
+        #TODO: caluclate where the page starts by doing phys_page * page_size //self.blocksize
         #TODO find the number of blocks that the page covers by doign the page size / block size
-        
-        #TODO: loop over the range(number of blocks page covers)
-        # TODO: calculate the block, index, and tag
-        # TODO: look over the cache columns to set row[index][col] to None if the tag matches
+        #TODO: loop over the range(first_block, first_block + coverage)
+            # TODO: calculate the block index, and tag using block % self.rows and lbock //self.rows
+
+            # TODO: look over the cache columns to set row[index][col] to None if the tag matches
         pass
     
     def get_hit_rate(self):

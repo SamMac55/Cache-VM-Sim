@@ -74,16 +74,16 @@ class Cache:
                     # success = true
                     #  break (becaues we hit so we don't need to keep checking)
                 
-                # if not success: (this means we had a miss rip)
-                    # look for a column that has a None value, if this exists
-                        # Map the tag to this spot and count it as compulsory miss so:
-                        # compulsory_miss += 1
-                        # clock_cycles += (4 * ciel( blocksize/4) )
-                    # otherwise conflict miss
-                        # replace the tag at self.cache[index][self.round_robin[index]] with current tag
-                        # increment self.round_robin[index] (but keep it in range 0-associativity-1 (hint use a %))
-                        # clock cycles += (4*ciel(blocksize/4))
-                        # increment self.conflict_misses
+            # if not success: (this means we had a miss rip)
+                # look for a column that has a None value, if this exists
+                    # Map the tag to this spot and count it as compulsory miss so:
+                    # compulsory_miss += 1
+                    # clock_cycles += (4 * ciel( blocksize/4) )
+                # otherwise conflict miss
+                    # replace the tag at self.cache[index][self.round_robin[index]] with current tag
+                    # increment self.round_robin[index] (but keep it in range 0-associativity-1 (hint use a %))
+                    # clock cycles += (4*ciel(blocksize/4))
+                    # increment self.conflict_misses
         
         pass
     

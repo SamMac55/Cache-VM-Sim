@@ -291,7 +291,8 @@ class VMSim:
         })
 
         for physical_page, vpn in self.used_pages[process.pid]:
-            """MILESTONE 3 TODO call the cache invalidate page using physical page and 2**page_offset"""
+            """MILESTONE 3 TODO call the cache invalidate page using physical page and 2**page_offset
+            only if there are no other processes running"""
             self.free_pool.append(physical_page)
             process.page_table[vpn] = None
 

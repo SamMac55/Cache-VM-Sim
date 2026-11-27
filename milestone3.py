@@ -64,8 +64,10 @@ class Cache:
         # and put them in a rows array ( this is the retrieve_rows_touched call)
         
         #self.num_row_accesses += len(rows array)
-        
-        # for loop for row in rows
+        # for loop for tag, row in rows
+        for tag, row in rows_touched:
+            # define success as False so we know if we mapped or not at loop conclusion
+
             # For loop for col in range(associativity)
                 # look for cache_val = self.cache[index][col]
                 # if cache_val aka the tag == tag:
@@ -99,7 +101,9 @@ class Cache:
         is by getting rid of offset bits, then figure out the last address by adding it to bytes-1
         and removing offset bits. Then rows = last-first+1
         create a list and iterate from first block to last block+ 1 to find the address
-        I suggest looking this one up to make sure im right just put in AI disclosure"""
+        I suggest looking this one up to make sure im right just put in AI disclosure
+        
+        note that the list should include a tuple of the (tag, index) because the tag can change when we read"""
         pass
         
     def calc_CPI(self, num_instructions: int):

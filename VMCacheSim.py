@@ -103,6 +103,7 @@ def main(
     
     # get all of the information needed for the cache that print needs
         # NOTE: Cpi is this: cache.calc_CPI(sum(len(p.instructions) for p in sim.processes))
+    #TOTAL KB is this: cache.total_blocks * (cache.block_size + cache.overhead_per_block) / 1024
     # call print_milestones cahce print statements
     
     

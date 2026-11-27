@@ -220,6 +220,7 @@ def print_vm_sim_results(
 # Milestone 3
 def print_cache_sim_results(
     total_accesses: int,
+    total_addresses: int,
     instruction_bytes: int,
     src_dst_bytes: int,
     cache_hits: int,
@@ -229,8 +230,9 @@ def print_cache_sim_results(
     hit_rate: float,
     miss_rate: float,
     cpi: float,
+    num_instructions: int,
     unused_cache_space: str, # In format: 428.87 KB / 568.00 KB = 75.68% Waste: $30.09/chip
-    unused_cahce_blocks: str, # In format: 24799 / 32768
+    unused_cache_blocks: str, # In format: 24799 / 32768,
 ):
     """
     Example (view docs)

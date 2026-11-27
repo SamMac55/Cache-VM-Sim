@@ -61,7 +61,7 @@ class Cache:
         # define success as False so we know if we mapped or not at loop conclusion
         
         # calculate how many rows are are touching by taking the block offset + the bytes read
-        # and put them in a rows array
+        # and put them in a rows array ( this is the retrieve_rows_touched call)
         
         #self.num_row_accesses += len(rows array)
         
@@ -94,7 +94,7 @@ class Cache:
         # return tag, index, offset
         pass
     
-    def retrieve_rows_touched(self, physical_addr: int, bytes: int):
+    def retrieve_rows_touched(self, physical_addr: int, bytes: int) -> list:
         """Idk how to explain this one but basically you figure out what the first block 
         is by getting rid of offset bits, then figure out the last address by adding it to bytes-1
         and removing offset bits. Then rows = last-first+1

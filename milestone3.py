@@ -65,7 +65,6 @@ class Cache:
         
         #self.num_row_accesses += len(rows array)
         # for loop for tag, row in rows
-        for tag, row in rows_touched:
             # define success as False so we know if we mapped or not at loop conclusion
 
             # For loop for col in range(associativity)

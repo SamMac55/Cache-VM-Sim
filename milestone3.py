@@ -1,6 +1,8 @@
 """
 AI Disclosure
 1. Samantha asked Claude if the setup for the code skeleton smelled right.
+2. AI helped Gerald with testing scripts. It provided the script after Gerald made the code and explained what he needed to 
+    accomplish in his classes.
 """
 import math
 import random
@@ -16,6 +18,7 @@ class Cache:
         block_size: int,
         overhead_size: int,
         eviction_policy: str, #either rr or r
+        
     ):
         self.total_blocks = total_blocks
         self.rows = rows
@@ -25,6 +28,7 @@ class Cache:
         self.block_size = block_size
         self.offset_bits = int(math.log2(block_size))
         self.overhead_per_block = overhead_size / total_blocks
+        self.eviction_policy = eviction_policy
         
         # Since we don't actually care about the data in the cache, we will just store the tag in it
         self.cache = [[None] * self.associativity for _ in range(self.rows)]
@@ -47,89 +51,162 @@ class Cache:
         self.inst_bytes_read = 0
         self.total_addresses = 0
     
+        # Completed GW
     def process_addr(self, physical_addr: int, inst_type: str, bytes: int = 4):
-        """I set the bytes=4 because all data access are four bytes so we will use it as a default"""
-        # TODO: call split address to split the physical address into tag, index, and offset
-        # aka: tag, index, offset = split_address(physical_addr)
-        # define processing_penalty as 2 if inst_type "inst" else 1
-        # clock_cycles += processing_penalty
-        # if inst_type == src: src_bytes_read += bytes
-        # if inst_type == "dst": dst_bytes_read += bytes
-        # if inst_type == 'inst': inst_bytes_read += bytes
-        # self.total_addresses += 1
-        
-        # define success as False so we know if we mapped or not at loop conclusion
-        
-        # calculate how many rows are are touching by taking the block offset + the bytes read
-        # and put them in a rows array
-        
-        #self.num_row_accesses += len(rows array)
-        
-        # for loop for row in rows
-            # For loop for col in range(associativity)
-                # look for cache_val = self.cache[index][col]
-                # if cache_val aka the tag == tag:
-                    # hit +=1
-                    # clock cycles +=  1
-                    # success = true
-                    #  break (becaues we hit so we don't need to keep checking)
-                
-                # if not success: (this means we had a miss rip)
-                    # look for a column that has a None value, if this exists
-                        # Map the tag to this spot and count it as compulsory miss so:
-                        # compulsory_miss += 1
-                        # clock_cycles += (4 * ciel( blocksize/4) )
-                    # otherwise conflict miss
-                        # replace the tag at self.cache[index][self.round_robin[index]] with current tag
-                        # increment self.round_robin[index] (but keep it in range 0-associativity-1 (hint use a %))
-                        # clock cycles += (4*ciel(blocksize/4))
-                        # increment self.conflict_misses
-        
-        pass
-    
+
+        # Calculate processing penalty
+        if inst_type == "inst":
+            processing_penalty = 2
+        else:
+            processing_penalty = 1
+
+        self.clock_cycles += processing_penalty
+
+        # Keep track of bytes read
+        if inst_type == "src":
+            self.src_bytes_read += bytes
+        elif inst_type == "dst":
+            self.dst_bytes_read += bytes
+        elif inst_type == "inst":
+            self.inst_bytes_read += bytes
+
+        self.total_addresses += 1
+
+        # Find all blocks being accessed
+        rows = self.retrieve_rows_touched(physical_addr, bytes)
+        self.num_row_accesses += len(rows)
+
+        # Calculate the miss penalty
+        miss_penalty = 4 * math.ceil(self.block_size / 4)
+
+        # Process each block
+        for address in rows:
+
+            tag, index, offset = self.split_address(address)
+            success = False
+
+            # Check for a cache hit
+            for col in range(self.associativity):
+                if self.cache[index][col] == tag:
+                    self.hits += 1
+                    self.clock_cycles += 1
+                    success = True
+                    break
+
+            # Move to the next block if we got a hit
+            if success:
+                continue
+
+            # Check for an empty block
+            for col in range(self.associativity):
+                if self.cache[index][col] is None:
+                    self.cache[index][col] = tag
+                    self.compulsory_misses += 1
+                    self.clock_cycles += miss_penalty
+                    success = True
+                    break
+
+            # If no empty block exists, replace a block
+            if not success:
+                col = self.round_robin[index]
+                self.cache[index][col] = tag
+
+                # Update the round robin pointer
+                self.round_robin[index] += 1
+                self.round_robin[index] %= self.associativity
+
+                self.conflict_misses += 1
+                self.clock_cycles += miss_penalty
+
+    # Completed GW
     def split_address(self, physical_addr: int):
         #TODO: I suggest looking up how to use bit masking and shifting to split the address
         # Add this to the AI disclosure
-        
-        # return tag, index, offset
-        pass
+
+        # Get the offset bits
+        offset = physical_addr & ((1 << self.offset_bits) - 1)
+
+        # Remove offset bits and get index bits
+        index = physical_addr >> self.offset_bits
+        index = index & ((1 << self.index_bits) - 1)
+
+        # Remove offset and index bits to get tag
+        tag = physical_addr >> (self.offset_bits + self.index_bits)
+
+        return tag, index, offset
     
+    # Completed GW
     def retrieve_rows_touched(self, physical_addr: int, bytes: int):
-        """Idk how to explain this one but basically you figure out what the first block 
-        is by getting rid of offset bits, then figure out the last address by adding it to bytes-1
-        and removing offset bits. Then rows = last-first+1
-        create a list and iterate from first block to last block+ 1 to find the address
-        I suggest looking this one up to make sure im right just put in AI disclosure"""
-        pass
-        
+        # Find the first block
+        first = physical_addr >> self.offset_bits
+
+        # Find the last block
+        last = (physical_addr + bytes - 1) >> self.offset_bits
+
+        rows = []
+
+        # Get the starting address of each block touched
+        for block in range(first, last + 1):
+            address = block << self.offset_bits
+            rows.append(address)
+
+        return rows
+
+    # Completed GW
     def calc_CPI(self, num_instructions: int):
-        """this should literally just be self.clock_cycles/num_instructions"""
-        pass
+        total = self.clock_cycles / num_instructions
+        return total
         
+    # Completed GW
     def invalidate_blocks(self, physical_page: int, page_size: int):
-        #TODO: caluclate where the page starts by doing phys_page * page_size
-        #TODO find the number of blocks that the page covers by doign the page size / block size
-        
-        #TODO: loop over the range(number of blocks page covers)
-        # TODO: calculate the block, index, and tag
-        # TODO: look over the cache columns to set row[index][col] to None if the tag matches
-        pass
-    
+        # Find the starting address of the page
+        start = physical_page * page_size
+
+        # Find how many blocks the page contains
+        num_blocks = page_size // self.block_size
+
+        # Loop through all blocks in the page
+        for block in range(num_blocks):
+            address = start + (block * self.block_size)
+
+            tag, index, offset = self.split_address(address)
+
+            # Remove matching tags from the cache
+            for col in range(self.associativity):
+                if self.cache[index][col] == tag:
+                    self.cache[index][col] = None
+
+    # Complete GW
     def get_hit_rate(self):
-        # TODO return self.hits * 100 / self.num_row_accesses
-        pass
-    
+        total = self.hits * 100 
+        total = total / self.num_row_accesses
+        return total 
+        
+    # Completed GW
     def get_miss_rate(self):
-        # TODO return 100- get_hit_rate
-        pass
-    
+        total = 100 - self.get_hit_rate()
+        return total
+
+    # Complete GW
     def count_unused_blocks(self):
-        return sum(1 for row in self.cache for tag in row if tag is None)
+        total = 0
+
+        for row in self.cache:
+            for tag in row:
+                if tag is None:
+                    total += 1
+
+        return total
     
+    # Completed GW
     def get_unused_kb(self):
-        # TODO: return self.count_unused_blocks() * (self.block_size + self.overhead_per_block) / 1024
-        pass
-    
+        total = self.block_size + self.overhead_per_block
+        total = self.count_unused_blocks() * total
+        total = total / 1024
+        return total
+
+    # Completed GW
     def get_unused_blocks(self):
         # todo return self.count_unused_blocks() / self.total_blocks
-        pass
+        total = self.count_unused_blocks() / self.total_blocks
+        return total

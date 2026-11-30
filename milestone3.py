@@ -108,13 +108,18 @@ class Cache:
 
             # If no empty block exists, replace a block
             if not success:
-                col = self.round_robin[index]
+
+                # Select a random column if using random replacement
+                if self.eviction_policy == "rnd":
+                    col = random.randrange(self.associativity)
+
+                # Otherwise use round robin replacement
+                else:
+                    col = self.round_robin[index]
+                    self.round_robin[index] += 1
+                    self.round_robin[index] %= self.associativity
+
                 self.cache[index][col] = tag
-
-                # Update the round robin pointer
-                self.round_robin[index] += 1
-                self.round_robin[index] %= self.associativity
-
                 self.conflict_misses += 1
                 self.clock_cycles += miss_penalty
 
@@ -154,6 +159,11 @@ class Cache:
 
     # Completed GW
     def calc_CPI(self, num_instructions: int):
+
+        # Prevent division by zero
+        if num_instructions == 0:
+            return 0.0
+
         total = self.clock_cycles / num_instructions
         return total
         
@@ -178,12 +188,22 @@ class Cache:
 
     # Complete GW
     def get_hit_rate(self):
-        total = self.hits * 100 
+
+        # Prevent division by zero
+        if self.num_row_accesses == 0:
+            return 0.0
+
+        total = self.hits * 100
         total = total / self.num_row_accesses
-        return total 
-        
+        return total
+            
     # Completed GW
     def get_miss_rate(self):
+
+        # No misses if no cache accesses occurred
+        if self.num_row_accesses == 0:
+            return 0.0
+
         total = 100 - self.get_hit_rate()
         return total
 

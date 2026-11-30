@@ -175,4 +175,35 @@ assert cache.calc_CPI(3) == 17.0
 print("PASS: combined calculations")
 
 
-print("\nALL 17 TESTS PASSED!")
+# Test 18: Zero instructions
+cache = Cache(8, 4, 2, 2, 26, 16, 16, "rr")
+
+assert cache.calc_CPI(0) == 0.0
+print("PASS: Zero instructions")
+
+
+# Test 19: Zero cache accesses
+assert cache.get_hit_rate() == 0.0
+assert cache.get_miss_rate() == 0.0
+print("PASS: Zero cache accesses")
+
+
+# Test 20: Random replacement
+from unittest.mock import patch
+
+cache = Cache(8, 4, 2, 2, 26, 16, 16, "rnd")
+
+cache.process_addr(0, "src")
+cache.process_addr(64, "src")
+
+with patch("milestone3.random.randrange", return_value=1) as mock_random:
+    cache.process_addr(128, "src")
+    mock_random.assert_called_once_with(2)
+
+assert cache.conflict_misses == 1
+assert cache.cache[0] == [0, 2]
+assert cache.round_robin[0] == 0
+
+print("PASS: Random replacement")
+
+print("\nALL 20 TESTS PASSED!")

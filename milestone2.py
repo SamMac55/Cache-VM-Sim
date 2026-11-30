@@ -1,3 +1,4 @@
+import resource
 from typing import NamedTuple, Optional
 from pathlib import Path
 from collections import deque
@@ -206,29 +207,48 @@ class VMSim:
             for addr, type, length in zip((instruction.eip_addr, instruction.src, instruction.dst), ("inst", "src", "dst"), (instruction.eip_len, 4, 4)):
             we need this because the instruction line has different clock cycles than data addresses
             """
-            for addr in (instruction.eip_addr, instruction.src, instruction.dst): 
+
+            # Updated GW
+            for addr, inst_type, length in zip(
+                (instruction.eip_addr, instruction.src, instruction.dst),
+                ("inst", "src", "dst"),
+                (instruction.eip_len, 4, 4)
+                ):
                 if addr is None: continue # We don't want to run into None errors so continue if address is None
                 addr_as_int = int(addr, 16) # I didn't know this was a thing, but very convenient!
                 vpn = addr_as_int >> page_offset
                 addr_offset =  addr_as_int % (2** page_offset)
                 self.total_translations += 1
                 
+                # Update GW
+                #     """TODO: Milestone 3: call cache.process_addr(physical_page, type, length)"""
                 if process.page_table[vpn] is not None:
                     self.page_table_hits += 1
-                    # Physical page = process.page_table[vpn] * 2**page_offset + addr_offset
-                    """TODO: Milestone 3: call cache.process_addr(physical_page, type, length)"""
+
+                    # Calculate physical address and send it to the cache
+                    physical_addr = process.page_table[vpn] * 2**page_offset + addr_offset
+                    self.cache.process_addr(physical_addr, inst_type, length)
                 
+                # Update GW
+                #     """TODO: Milestone 3: call cache.process_addr(physical_page, type, length)"""
                 elif process.page_table[vpn] is None and len(self.free_pool) > 0:
                     self.pages_from_free += 1
                     resource = self.free_pool.pop(0)
                     self.used_pages[process.pid].append((resource, vpn))
                     process.page_table[vpn] = resource
-                    # Physical page = resource * 2**page_offset + addr_offset
-                    """TODO: Milestone 3: call cache.process_addr(physical_page, type, length)"""
-                
+
+                    # Calculate physical address using the newly allocated page
+                    physical_addr = resource * 2**page_offset + addr_offset
+                    self.cache.process_addr(physical_addr, inst_type, length)
+
+                # """TODO milestone 3- do something like self.cache.clock_cycles += 100"""
+                # Update GW
                 else:
                     self.page_faults += 1
-                    """TODO milestone 3- do something like self.cache.clock_cycles += 100"""
+
+                    # Add 100 clock cycles for the page fault penalty
+                    self.cache.clock_cycles += 100
+                    
                     if len(self.used_pages[process.pid]) > 0:
                         # If we can take from ourselves lets do that
                         resource, old_vpn = self.used_pages[process.pid].popleft()
@@ -245,11 +265,23 @@ class VMSim:
                                 victim.page_table[old_vpn] = None
                                 process.page_table[vpn] = resource
                                 break
+
+                    # Update GW
                     """TODO MILESTONE 3- call the invalidate_blocks function to invalidate (resource, given page_offset)"""
                     # Physical page = resource * 2**page_offset + addr_offset
+
+                    # Remove old cache blocks from the replaced physical page
+                    self.cache.invalidate_blocks(resource, 2**page_offset)
+
+
+                    #Update GW
                     """TODO: Milestone 3: call cache.process_addr(physical_page, type, length)"""
                     
                     # I am going to assume that there will never be a case where all of the processes have 0 used pages
+
+                    # Calculate the new physical address and send it to the cache
+                    physical_addr = resource * 2**page_offset + addr_offset
+                    self.cache.process_addr(physical_addr, inst_type, length)
                 
     def cleanup(self, process:Process):
         """Used when a process is completed"""
@@ -290,9 +322,19 @@ class VMSim:
             "wasted": wasted
         })
 
+        # for physical_page, vpn in self.used_pages[process.pid]:
+        #     """MILESTONE 3 TODO call the cache invalidate page using physical page and 2**page_offset
+        #     only if there are no other processes running"""
+        #     self.free_pool.append(physical_page)
+        #     process.page_table[vpn] = None
+
+        #Updated GW
         for physical_page, vpn in self.used_pages[process.pid]:
-            """MILESTONE 3 TODO call the cache invalidate page using physical page and 2**page_offset
-            only if there are no other processes running"""
+
+            # Invalidate cache blocks if no other processes are running
+            if any(not p.is_finished() for p in self.processes):
+                self.cache.invalidate_blocks(physical_page, 2**page_offset)
+
             self.free_pool.append(physical_page)
             process.page_table[vpn] = None
 

@@ -1,0 +1,94 @@
+
+
+Initializing ... 
+
+
+Cache Simulator - CS 3853 - Instructor Version: 2.17
+
+Trace File(s):
+	/home/sam-mac55/fall26/Cache-VM-Sim/_Traces/__Traces4Analysis/A-9_new_trunk1.trc
+	/home/sam-mac55/fall26/Cache-VM-Sim/_Traces/__Traces4Analysis/Corruption2.trc
+
+
+***** Cache Input Parameters *****
+
+Cache Size:			1024 KB
+Block Size:			64 bytes
+Associativity:			2
+Replacement Policy:		Round Robin
+Physical Memory:		4096 MB
+Percent Memory Used by System:	80.0%
+Instructions / Time Slice:	120
+
+***** Cache Calculated Values ***** 
+
+Total # Blocks:			16384
+Tag Size:			13 bits
+Index Size:			13 bits
+Total # Rows:			8192
+Overhead Size:			28672  bytes
+Implementation Memory Size:	1052.00 KB  (1077248 bytes) 
+Cost:				$73.64 @ $0.07 per KB
+
+
+***** Physical Memory Calculated Values ***** 
+
+Number of Physical Pages:	1048576
+Number of Pages for System:	838860
+Size of Page Table Entry:	21 bits  (1 valid bit, 20 for PhysPage)
+Total RAM for Page Table(s):	2752512 bytes
+
+
+
+ =====> Creating Cache Data Structures ... 
+
+ =====> Processing Trace Files ... 
+
+ =====> Printing Simulation Results ... 
+
+
+
+***** VIRTUAL MEMORY SIMULATION RESULTS *****
+
+Physical Pages Used By SYSTEM:	838860
+Pages Available to User:	209716
+
+Virtual Pages Mapped:		528882
+        ------------------------------ 
+	Page Table Hits:	528056
+	Pages from Free:	826
+	Total Page Faults:	0
+
+
+Page Table Usage Per Process: 
+------------------------------
+
+[0] /home/sam-mac55/fall26/Cache-VM-Sim/_Traces/__Traces4Analysis/A-9_new_trunk1.trc:
+	Used Page Table Entries: 337  ( 0.06%)
+	Page Table Wasted: 1375371 bytes
+
+[1] /home/sam-mac55/fall26/Cache-VM-Sim/_Traces/__Traces4Analysis/Corruption2.trc:
+	Used Page Table Entries: 489  ( 0.09%)
+	Page Table Wasted: 1374972 bytes
+
+
+
+***** CACHE SIMULATION RESULTS  *****
+
+Total Cache Accesses:		552782	(528882 addresses)
+--- Instruction Bytes:		1208222
+--- SrcDst Bytes:		510012
+Cache Hits:			547146
+Cache Misses:			5636
+--- Compulsory Misses:		5538
+--- Conflict Misses:		98
+
+
+***** *****  CACHE HIT & MISS RATE:  ***** *****
+
+Hit  Rate:			98.9804%
+Miss Rate:			1.0196%
+CPI:				4.58 Cycles/Instruction  (401379)
+Unused Cache Space:		720.94 KB / 1052.00 KB = 68.53%  Waste: $50.47 
+Unused Cache Blocks:		11228 / 16384
+

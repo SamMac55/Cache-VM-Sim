@@ -214,7 +214,7 @@ class VMSim:
                 (instruction.eip_addr, instruction.src, instruction.dst),
                 ("inst", "src", "dst"),
                 (instruction.eip_len, 4, 4)
-                ):
+            ):
                 if addr is None: continue # We don't want to run into None errors so continue if address is None
                 addr_as_int = int(addr, 16) # I didn't know this was a thing, but very convenient!
                 vpn = addr_as_int >> page_offset
@@ -331,10 +331,8 @@ class VMSim:
 
         #Updated GW
         for physical_page, vpn in self.used_pages[process.pid]:
-
-            # Invalidate cache blocks if no other processes are running
-            if any(not p.is_finished() for p in self.processes):
-                self.cache.invalidate_blocks(physical_page, 2**page_offset)
+            
+            self.cache.invalidate_blocks(physical_page, 2**page_offset)
 
             self.free_pool.append(physical_page)
             process.page_table[vpn] = None

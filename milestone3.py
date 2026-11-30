@@ -3,6 +3,8 @@ AI Disclosure
 1. Samantha asked Claude if the setup for the code skeleton smelled right.
 2. AI helped Gerald with testing scripts. It provided the script after Gerald made the code and explained what he needed to 
     accomplish in his classes.
+3. AI helped with the split_address and retrieve_rows_touched functions to do the bit masking
+4. AI helped Samantha realize that unused blocks means the ones that were never populated, which inspires the populated matrix
 """
 import math
 import random
@@ -51,6 +53,9 @@ class Cache:
         self.inst_bytes_read = 0
         self.total_addresses = 0
     
+        # This is added after realizing that "unused" means literally never used
+        self.populated = [[False] * self.associativity for i in range(self.rows)]
+
         # Completed GW
     def process_addr(self, physical_addr: int, inst_type: str, bytes: int = 4):
 
@@ -104,6 +109,8 @@ class Cache:
                     self.compulsory_misses += 1
                     self.clock_cycles += miss_penalty
                     success = True
+                    # Added to say that yes after compulsory miss this has been used at least once!
+                    self.populated[index][col] = True
                     break
 
             # If no empty block exists, replace a block
@@ -124,7 +131,7 @@ class Cache:
                 self.clock_cycles += miss_penalty
 
     # Completed GW
-    def split_address(self, physical_addr: int):
+    def split_address(self, physical_addr: int) -> tuple:
         #TODO: I suggest looking up how to use bit masking and shifting to split the address
         # Add this to the AI disclosure
 
@@ -141,7 +148,7 @@ class Cache:
         return tag, index, offset
     
     # Completed GW
-    def retrieve_rows_touched(self, physical_addr: int, bytes: int):
+    def retrieve_rows_touched(self, physical_addr: int, bytes: int) -> list:
         # Find the first block
         first = physical_addr >> self.offset_bits
 
@@ -158,7 +165,7 @@ class Cache:
         return rows
 
     # Completed GW
-    def calc_CPI(self, num_instructions: int):
+    def calc_CPI(self, num_instructions: int) -> float:
 
         # Prevent division by zero
         if num_instructions == 0:
@@ -187,7 +194,7 @@ class Cache:
                     self.cache[index][col] = None
 
     # Complete GW
-    def get_hit_rate(self):
+    def get_hit_rate(self) -> float:
 
         # Prevent division by zero
         if self.num_row_accesses == 0:
@@ -198,7 +205,7 @@ class Cache:
         return total
             
     # Completed GW
-    def get_miss_rate(self):
+    def get_miss_rate(self) -> float:
 
         # No misses if no cache accesses occurred
         if self.num_row_accesses == 0:
@@ -208,25 +215,30 @@ class Cache:
         return total
 
     # Complete GW
+    # OLD UNUSED BLOCKS BEFORE REALIZING THAT UNUSED MEANS NEVER EVER USED
+    # def count_unused_blocks(self) -> int:
+    #     total = 0
+
+    #     for row in self.cache:
+    #         for tag in row:
+    #             if tag is None:
+    #                 total += 1
+
+    #     return total
+    
+    # Updated unused blocks
     def count_unused_blocks(self):
-        total = 0
-
-        for row in self.cache:
-            for tag in row:
-                if tag is None:
-                    total += 1
-
-        return total
+        return sum(row.count(False) for row in self.populated)
     
     # Completed GW
-    def get_unused_kb(self):
+    def get_unused_kb(self) -> int:
         total = self.block_size + self.overhead_per_block
         total = self.count_unused_blocks() * total
         total = total / 1024
         return total
 
     # Completed GW
-    def get_unused_blocks(self):
+    def get_unused_blocks(self) -> int | float:
         # todo return self.count_unused_blocks() / self.total_blocks
         total = self.count_unused_blocks() / self.total_blocks
         return total

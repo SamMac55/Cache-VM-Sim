@@ -100,7 +100,7 @@ def calc_num_pages_system(percent_used_by_sys: float, num_phys_pages: int) -> in
 
     total = percent_used_by_sys / 100 * num_phys_pages
 
-    return math.ceil(total)
+    return int(total)
 
 def calc_size_of_entry(num_pages: int) -> int:
     """"Calculates size of page table entry 1(validbit)+log2(num_pages)"""

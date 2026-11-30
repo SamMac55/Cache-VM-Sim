@@ -69,13 +69,14 @@ def print_cache_input_params(
     else:
         policy_name = "Random"
 
+    time_slice = "ALL" if instructions_time_slice == -1 else instructions_time_slice
     print(f"{'Cache Size:':40}{cache_size} KB")
     print(f"{'Block Size:':40}{block_size} bytes")
     print(f"{'Associativity:':40}{associativity}")
     print(f"{'Replacement Policy:':40}{policy_name}")
     print(f"{'Physical Memory:':40}{physical_memory} MB")
     print(f"{'Percent Memory Used by System:':40}{percent_memory_used:.1f}%")
-    print(f"{'Instructions / Time Slice:':40}{instructions_time_slice}")
+    print(f"{'Instructions / Time Slice:':40}{time_slice}")
     print()
 
 

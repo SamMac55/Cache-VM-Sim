@@ -237,28 +237,27 @@ def print_cache_sim_results(
     """
     Prints cache simulation results.
     """
-
-    print("-----cache simulation results ------")
+    print(" ***** CACHE SIMULATION RESULTS *****")
     print()
 
-    print(f"{'total cache accesses:':40}{total_accesses} ({total_addresses} addresses)")
-    print(f"--- instruction bytes: {instruction_bytes}")
-    print(f"--- src/dst bytes: {src_dst_bytes}")
+    print(f"{'Total Cache Accesses:':40}{total_accesses} ({total_addresses} addresses)")
+    print(f"{'--- Instruction Bytes:':40}{instruction_bytes}")
+    print(f"{'--- SrcDst Bytes:':40}{src_dst_bytes}")
     print()
 
-    print(f"{'cache hits:':40}{cache_hits}")
-    print(f"{'cache misses:':40}{cache_misses}")
-    print(f"--- compulsory misses: {compulsory_missses}")
-    print(f"--- conflict misses: {conflict_misses}")
+    print(f"{'Cache Hits:':40}{cache_hits}")
+    print(f"{'Cache Misses:':40}{cache_misses}")
+    print(f"{'--- Compulsory Misses:':40}{compulsory_missses}")
+    print(f"{'--- Conflict Misses:':40}{conflict_misses}")
     print()
 
-    print("------- cache hit & miss rate: -------------")
+    print("***** ***** CACHE HIT & MISS RATE: ***** *****")
 
-    print(f"{'hit rate:':40}{hit_rate:.4f}%")
-    print(f"{'miss rate:':40}{miss_rate:.4f}%")
-    print(f"{'cpi:':40}{cpi:.2f} cycles/instruction ({num_instructions} instructions)")
+    print(f"{'Hit Rate:':40}{hit_rate:.4f}%")
+    print(f"{'Miss Rate:':40}{miss_rate:.4f}%")
+    print(f"{'CPI:':40}{cpi:.2f} Cycles/Instruction ({num_instructions})")
     print()
 
-    print(f"{'unused cache space:':40}{unused_cache_space}")
-    print(f"{'unused cache blocks:':40}{unused_cache_blocks}")
+    print(f"{'Unused Cache Space:':40}{unused_cache_space}")
+    print(f"{'Unused Cache Blocks:':40}{unused_cache_blocks}")
     print()

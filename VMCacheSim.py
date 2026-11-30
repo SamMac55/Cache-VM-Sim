@@ -103,9 +103,37 @@ def main(
     
     # get all of the information needed for the cache that print needs
         # NOTE: Cpi is this: cache.calc_CPI(sum(len(p.instructions) for p in sim.processes))
-    #TOTAL KB is this: cache.total_blocks * (cache.block_size + cache.overhead_per_block) / 1024
-    # call print_milestones cahce print statements
     
+    # TODO: create num_instructions = sum(len(p.instructions for p in sim.processes))
+
+    # TODO claculate the cpi cpi= cache.calc_CPI(num_instructions)
+
+    # TODO: calculate the total KB used doing : total_kb = cache.total_blocks * (cache.block_size + cache.overhead_per_block) / 1024
+
+    # TODO: construct the unused cache space and cache blocks strings
+    """
+    1. define unused_kb as cache.get_unused_kb()
+    2. define unused_kb_percent as unused_kb/total_kb * 100
+    3. definie waste as unused_kb *cost_per_kb
+    4. create unused_cache_space = f'{unused_kb} / {total_kb} KB = {unused_kb_percent:.2f}% Waste: ${waste:.2f}/chip'
+    
+    5.define unused_cache_blocks = f'{cache.count_unused_blocks()} / {cache.total_blocks}"""
+    # call print_milestones cahce print statements
+    """TODO
+    something like
+    print_milestones.print_cache_sim_results(
+            total_accesses=cache.num_row_accesses,
+            total_addresses=cache.total_addresses,
+            ...
+            cache_misses = cache.conflict_misses + cache.compulsory_misses,
+            ...
+            hit_rate = cache.get_hit_rate(),
+            miss_rate = cahce.get_miss_rate(),
+            ...
+            unused_cache_space = unused_cache_space,
+            unused_cache_blocks = unused_cache_blocks,
+            ...
+    """
     
 def cli():
     """

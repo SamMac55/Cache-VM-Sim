@@ -235,27 +235,30 @@ def print_cache_sim_results(
     unused_cache_blocks: str, # In format: 24799 / 32768,
 ):
     """
-    Example (view docs)
-    ***** CACHE SIMULATION RESULTS *****
-    Total Cache Accesses: 341318 (310224 addresses) # times cache row hit
-    --- Instruction Bytes: 725273
-    --- SrcDst Bytes: 287120
-    Cache Hits: 331769 it was valid and tag matched
-    Cache Misses: 9549 it was either not valid or tag didn’t match
-    --- Compulsory Misses: 9546 it was not valid
-    --- Conflict Misses: 3 it was valid, tag did not match
-    ***** ***** CACHE HIT & MISS RATE: ***** *****
-    Hit Rate: 97.2023% (Hits * 100) / Total Accesses
-    Miss Rate: 2.7977% 1 – Hit Rate
-    CPI: 4.33 Cycles/Instruction (238444) # Cycles/# Instr
-    Unused Cache Space: 428.87 KB / 568.00 KB = 75.68% Waste: $30.09/chip
-    Unused Cache Blocks: 24799 / 32768
-    // NOTE: A cache access is any time an address maps to a row.
-    // reading 7 bytes and hitting two rows is counted as two accesses, not 7.
-    // Unused KB = ( (TotalBlocks-Compulsory Misses) * (BlockSize+OverheadSize) ) / 1024
-    // The 1024 KB below is the total cache size for this example
-    // Waste = COST/KB * Unused KB
+    Prints cache simulation results.
     """
-    
-    #TODO implement func @ milestone 3
-    pass
+
+    print("-----cache simulation results ------")
+    print()
+
+    print(f"{'total cache accesses:':40}{total_accesses} ({total_addresses} addresses)")
+    print(f"--- instruction bytes: {instruction_bytes}")
+    print(f"--- src/dst bytes: {src_dst_bytes}")
+    print()
+
+    print(f"{'cache hits:':40}{cache_hits}")
+    print(f"{'cache misses:':40}{cache_misses}")
+    print(f"--- compulsory misses: {compulsory_missses}")
+    print(f"--- conflict misses: {conflict_misses}")
+    print()
+
+    print("------- cache hit & miss rate: -------------")
+
+    print(f"{'hit rate:':40}{hit_rate:.4f}%")
+    print(f"{'miss rate:':40}{miss_rate:.4f}%")
+    print(f"{'cpi:':40}{cpi:.2f} cycles/instruction ({num_instructions} instructions)")
+    print()
+
+    print(f"{'unused cache space:':40}{unused_cache_space}")
+    print(f"{'unused cache blocks:':40}{unused_cache_blocks}")
+    print()

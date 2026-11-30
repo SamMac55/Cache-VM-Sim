@@ -1,4 +1,5 @@
-import resource
+#temporarily removed. Can replace if needed but won't run on my machine
+#import resource
 from typing import NamedTuple, Optional
 from pathlib import Path
 from collections import deque

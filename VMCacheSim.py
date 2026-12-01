@@ -151,6 +151,24 @@ def main(
         unused_cache_blocks=unused_cache_blocks
     )
     
+    # Return only used for the experiments!!
+    return {
+        'vm_sim_hits': result['hits'],
+        'vm_sim_compulsory': result['free'],
+        'page_faults': result['faults'],
+        'cache_hits': cache.hits,
+        'cache_misses': cache.conflict_misses + cache.compulsory_misses,
+        'compulsory_misses': cache.compulsory_misses,
+        'conflict_misses': cache.conflict_misses,
+        'hit_rate': cache.get_hit_rate(),
+        'miss_rate': cache.get_miss_rate(),
+        'cpi': cache.calc_CPI(num_instructions),
+        'unused_cache_space': unused_kb,
+        'unused_cache_percent': unused_kb_percent,
+        'waste': waste,
+        'unused_blocks': cache.count_unused_blocks(),
+    }
+    
 def cli():
     """
     Command Line entry-point for the simulator.

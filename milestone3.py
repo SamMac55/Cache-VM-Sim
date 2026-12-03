@@ -5,6 +5,7 @@ AI Disclosure
     accomplish in his classes.
 3. AI helped with the split_address and retrieve_rows_touched functions to do the bit masking
 4. AI helped Samantha realize that unused blocks means the ones that were never populated, which inspires the populated matrix
+5. Sofia used Grammarly on the report
 """
 import math
 import random

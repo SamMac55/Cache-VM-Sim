@@ -2,6 +2,11 @@
 AI Disclosure: For the sake of time, this file is entirely AI generated (other than some of the comments).
 The group decided what figures we would want to see and then had AI generate the code to make those figures using
 Matplotlib, pandas, and numpy
+
+Workflow: 
+1. Decide what plots we want to see based on our knowledge of caching and brief looks at the data
+2. Ask AI to generate the MatplotLib code that corresponds to that chart
+3. Iterate as necessary
 """
 
 import os
